@@ -1,0 +1,14 @@
+time,feedback_text,service_category,sentiment
+2026-12-11 10:46:55,cloud services are excellent,Cloud & Data Center Services,Negative
+2026-12-11 10:48:18,wifi connection  is very bad,Broadband Service,Negative
+2026-12-11 15:41:14,wifi is not working,Broadband Service,Negative
+2026-12-11 15:44:26,compare india and us rates for cloud services,Cloud & Data Center Services,Neutral
+2026-12-11 15:53:18,how can i check my payments,Billing & Payments,Neutral
+2026-12-11 15:53:44,"i bought New SIM yesterday , but it is not activated",Service Activation,Mixed
+2026-12-11 15:55:11,"what are the Mobile Connectivity services are provided in india and its cost
+",Mobile Network,Neutral
+2026-12-11 16:15:46,what are the Business Connectivity services are provided,Broadband Service,Neutral
+2026-12-11 16:17:13,what are the Cloud & Data Center services are provided,Cloud & Data Center Services,Neutral
+2026-12-11 16:19:25,what are the Cloud & Data Center services are provided,Cloud & Data Center Services,Neutral
+2026-12-11 16:21:06,my new sim is not activated ,Mobile Network,Negative
+2026-12-11 16:22:10,i want refund for clous services,Billing & Payments,Neutral

@@ -1,0 +1,11 @@
+# PIN the versions below to what you run locally (see: python -m pip freeze)
+# The two .joblib models must be loaded with the same scikit-learn that saved them.
+streamlit>=1.37
+pandas
+scikit-learn            # <- pin e.g. scikit-learn==1.x.y  (same as the notebook that saved the models)
+joblib
+vaderSentiment
+chromadb
+sentence-transformers
+groq
+pysqlite3-binary; sys_platform == "linux"
