@@ -1,6 +1,7 @@
 # Telecom AI Brand Intelligence System
 
 An AI-powered telecom customer feedback analysis system built around **ZENDS Communications**, a simulated telecom company. The application combines traditional NLP classification with Retrieval-Augmented Generation (RAG) to analyse customer feedback, identify service-related issues, retrieve relevant company information, and support brand analysts with dashboard insights.
+👉🏻 App link : https://telecom-ai-brand-intelligence-system.streamlit.app/
 
 > **Project note:** ZENDS Communications is a virtual company created for this project. The feedback dataset is synthetic and is used to simulate telecom customer reviews and complaints.
 
