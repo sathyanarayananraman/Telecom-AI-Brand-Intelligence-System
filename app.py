@@ -1,22 +1,4 @@
-# ============================================================
-#
-#  Requirements
-#  ─────────────────────────────────────────────────────────────
-#  pip install "streamlit>=1.37" pandas scikit-learn joblib vaderSentiment \
-#              chromadb sentence-transformers groq
-#
-#  Folder layout expected beside this file
-#  ─────────────────────────────────────────────────────────────
-#  text_features.py             ← custom transformer used by the sentiment model
-#  model/
-#    sentiment_model.joblib     ← TF-IDF + VADER + classifier (single pipeline)
-#    category_model.joblib      ← TF-IDF + classifier (single pipeline)
-#  chroma_db/                   ← folder downloaded from Colab (LangChain Chroma)
-#  data/
-#    zends_feedback_clean.csv   ← historical feedback (or new_data.csv)
-#    feedback_log.csv           ← written at runtime (auto-created)
-#  api_key.env                  ← contains GROQ_API_KEY=gsk_...
-# ============================================================
+
 from __future__ import annotations
 
 import os, re, sys
@@ -27,12 +9,12 @@ from datetime import datetime
 
 # ── Paths & config ─────────────────────────────────────────────────────────────
 BASE_DIR   = os.path.dirname(os.path.abspath(__file__))
-if BASE_DIR not in sys.path:                 # lets joblib find text_features.py
+if BASE_DIR not in sys.path:                 
     sys.path.insert(0, BASE_DIR)
 MODEL_DIR  = os.path.join(BASE_DIR, "model")
 CHROMA_DIR = os.path.join(BASE_DIR, "chroma_db")
 DATA_DIR   = os.path.join(BASE_DIR, "data")
-LOG_FILE   = os.path.join(DATA_DIR, "feedback_log.csv")      # live feedback (runtime)
+LOG_FILE   = os.path.join(DATA_DIR, "feedback_log.csv")     
 
 # Windows Explorer hides extensions, so "api_key.env" may really be "api_key.env.txt"
 ENV_CANDIDATES = [
@@ -41,10 +23,10 @@ ENV_CANDIDATES = [
     os.path.join(BASE_DIR, ".env"),
 ]
 
-COLLECTION_NAME = "langchain"                      # LangChain's default (rag_.ipynb set none)
-EMBED_MODEL     = "intfloat/multilingual-e5-large" # MUST match the model used in rag_.ipynb
-GROQ_MODEL      = "openai/gpt-oss-120b"            # same LLM as rag_.ipynb
-LLM_CONTEXT_CHUNKS = 3                             # chunks sent to the LLM (k=3, same as rag_.ipynb)
+COLLECTION_NAME = "langchain"                     
+EMBED_MODEL     = "intfloat/multilingual-e5-large" 
+GROQ_MODEL      = "openai/gpt-oss-120b"           
+LLM_CONTEXT_CHUNKS = 3                            
 
 
 # Same system prompt as rag_.ipynb
@@ -56,7 +38,11 @@ SYSTEM_PROMPT = (
     "only answer questions that are related to the context. "
     "Answer all the questions to best of your ability."
 )
-
+POSITIVE_ADDON = (
+    " The customer has shared positive feedback. Start your reply with a warm, friendly greeting "
+    "that thanks them, and do not say the message is unrelated to the context. "
+    "If the context is relevant, add one short helpful sentence."
+)
 
 def _find_history_file() -> str:
     for name in ("zends_feedback_clean.csv", "new_data.csv"):
@@ -319,7 +305,7 @@ def build_reply_llm(text: str, sentiment: str, category: str, chunks: list[dict]
             max_completion_tokens=600,          # headroom: gpt-oss spends tokens on reasoning
             extra_body={"reasoning_effort": "low"},
             messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "system", "content": SYSTEM_PROMPT + (POSITIVE_ADDON if sentiment == "Positive" else "")},
                 {"role": "user",   "content": f"{context}\n\n{text}"},
             ],
         )
