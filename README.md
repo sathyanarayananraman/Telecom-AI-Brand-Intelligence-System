@@ -21,7 +21,6 @@ An AI-powered telecom customer feedback analysis system built around **ZENDS Com
 - [Installation](#installation)
 - [Running the Project](#running-the-project)
 - [Configuration and Notes](#configuration-and-notes)
-- [Limitations and Future Improvements](#limitations-and-future-improvements)
 
 ## Overview
 
